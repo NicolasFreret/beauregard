@@ -388,10 +388,44 @@ header{
 
 
 .slider{
+    --card-padding: 3.5rem;
+    position: relative;
+    padding-inline: 60px;
 
+    &:hover{
+        .slider-track{
+        
+             transform: translateX(  calc(-100% - var(--card-padding))  ); 
+        
+        }
+    }
+
+    .arrows-container{
+        .arrow{
+            --arrow-nav:-0px;
+            height: fit-content;
+            position: absolute;
+            z-index: 5;
+            top:0;
+            width: fit-content;
+            
+            bottom: 0;
+            margin-block: auto;
+            &.right{
+                right: var(--arrow-nav);
+            }
+            &.left{
+                left: var(--arrow-nav);
+                transform: rotateY(180deg);
+            }
+
+        }
+    }
+    
     .slider-track{
-        /* transform: translateX(-150px); */
         width: 100%;
+        will-change: transform;
+        transition: transform .5s ease;
         
     }
 
@@ -405,13 +439,14 @@ header{
     .slides{
         display: flex;
         width: 100%;
+        gap: var(--card-padding);
     }
 
     .slide{
         display: flex;
         flex:1;
         min-width: 100%;
-        gap:3.5rem;
+        gap: var(--card-padding);
     }
 
     article{
