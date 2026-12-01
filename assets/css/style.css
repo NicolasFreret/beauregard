@@ -396,18 +396,55 @@ header{
         width: max-content;
         display: flex;
         gap: 3rem;
+
+        &:hover{
+            animation-play-state: paused;
+        }
     }
     .artists-track{
-        width: max-content;
+  
         display: flex;
         gap: 3rem;
+
+   
 
     
 
         article{
+            position: relative;
             box-shadow: 10px 10px 0px var(--green);
             max-width: 300px;
-            background-color: var(--yellow);
+            
+            .desc{
+                background-color: var(--red);
+                padding: 1rem;
+            }
+
+            &:hover{
+                figure{
+                     clip-path:polygon(100% 0%,100% 100%,0% 100%,0% 42.23%,4.38% 38.83%,1.22% 32.92%,7.25% 30%,5.38% 23.57%,11.89% 21.97%,11.4% 15.29%,18.1% 15.08%,19.01% 8.44%,25.6% 9.62%,27.87% 3.32%,34.08% 5.85%,37.61% .16%,43.15% 3.92%,46.92% 0%);
+                }
+            }
+
+            
+            figure{
+                clip-path: polygon(
+                    100% 0%, 100% 100%, 0% 100%,
+                    0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%,
+                    0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%
+                );
+                transition: clip-path .3s ease;
+                height:300px;
+                img{
+                    object-fit: cover;
+                }
+            }
+            
+            
+                        
+            
+            
+            
         }
 
 
