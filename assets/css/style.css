@@ -8,6 +8,7 @@
     --base-px:10px;
     --grid-gap:2rem;
     --content-gap:2rem;
+ 
 
     --blue:#9ff;
     --green:#3f9;
@@ -478,6 +479,7 @@ header{
 
 
 .slider{
+    --layout: 0;
     --card-padding: 3.5rem;
     position: relative;
     padding-inline: 60px;
@@ -632,7 +634,18 @@ header{
 
 
 
+@media screen and (max-width: 1350px) {
+    .slider{
+        --layout: 1;
+        article {
+            min-width: 100%;
+        }
 
+        .slide {
+            display: contents !important;
+        }
+    }
+}
 
 
 
