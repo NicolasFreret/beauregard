@@ -482,7 +482,7 @@ header{
     position: relative;
     padding-inline: 60px;
 
-    &:hover{
+    /* &:hover{
         .slider-track{
              transform: translateX(  calc(-100% - var(--card-padding))  ); 
         }
@@ -499,7 +499,7 @@ header{
                 }
             }
         }
-    }
+    } */
 
     .dots-container{
         height: 30px;
@@ -507,12 +507,13 @@ header{
         justify-content: center;
         align-items: center;
         gap:1rem;
-        div{
+        button{
             height: 15px;
             aspect-ratio: 1;
             border-radius: 100%;
             border: 2px var(--black) solid;
             background-color: transparent;
+            cursor: pointer;
 
             &.active{
                 background-color: var(--black);

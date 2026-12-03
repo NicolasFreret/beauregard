@@ -37,3 +37,72 @@ setTimeout(() => {
 }, 2000);
 
 
+////////////////SLIDER///////////////////
+
+const slider = document?.querySelector('.slider'),
+sliderTrack = slider?.querySelector('.slider-track'),
+arrowsContainer = slider?.querySelector('.arrows-container'),
+slides = slider?.querySelectorAll('.slide'),
+cards = slider?.querySelectorAll('article'),
+arrows = arrowsContainer?.querySelectorAll('.arrow'),
+dotsContainer = slider?.querySelector('.dots-container')
+
+/**
+ * @var index:Number
+ * Position du slider
+ */
+let index = 0
+
+let cardWidth = cards[0].getBoundingClientRect().width + 35
+
+let cardOffset = 3
+
+
+/**
+ * Décale le slider de droite à gauche
+ * @param e:event evenement lié au listenner
+ * @return void
+ */
+function shifSlide(){
+
+    
+    index = index < 0 ? slides.length - 1 :
+                index > slides.length - 1 ? 0 : 
+                    index
+
+    // if( index < 0 ) index = slides.length - 1
+    // if ( index > slides.length - 1 ) index = 0
+
+    sliderTrack.style.transform = `translateX(-${index * (cardWidth * cardOffset)}px)`
+}
+
+
+if(arrows){
+    arrows.forEach(arrow => {
+        arrow.addEventListener('click', e =>{
+            e.preventDefault()
+            const el = e.currentTarget
+            el.classList.contains('right') ? index++ : index--
+            shifSlide()
+        })
+    });
+}
+
+/////////////Puces///////////////
+let fragment = document.createDocumentFragment()
+for (let i = 0; i < cards.length / cardOffset; i++) {
+    const btn = document.createElement('button')
+    if(i === 0) btn.classList.add('active')
+    btn.dataset.index = i
+
+    btn.addEventListener('click', e =>{
+        index = i
+        shifSlide()
+    })
+    fragment.append(btn)
+}
+ dotsContainer.append(fragment)
+ fragment = null
+
+
+
